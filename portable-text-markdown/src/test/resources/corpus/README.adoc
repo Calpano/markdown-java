@@ -1,0 +1,24 @@
+= Markdown from GitHub
+
+198 Markdown files, each from another repository, for `RoundtripTest`.
+They were picked at random, by `tools/markdown-corpus/collect.py 200 20261226` on 2026-12-26: a random licence, a random time, random repositories with 10 stars or more, a random file.
+Two of the 200 were taken out again: one had a token to log in with in it, the other was about cheating in a game.
+
+These files are not under the MIT licence of this module.
+Each belongs to its authors and is here unchanged, under the licence of its repository.
+
+.What is here
+`manifest.json`:: For each file: the repository, commit, path and URL it is from, its licence, whether it may be passed on and on what conditions, its size and SHA-256.
+`files/<owner>__<repository>/`:: The file, the licence as `LICENSE.txt`, and the `NOTICE.txt` of a repository that has one.
+Keep them together: most of the licences ask for that.
+
+.Licences
+* MIT 109, Apache-2.0 27, BSD-3-Clause 23, 0BSD 12, ISC 10, CC0-1.0 6, Unlicense 6, BSD-2-Clause 5
+
+.What was left out
+* Repositories under any other licence, copyleft such as GPL, LGPL, AGPL, MPL and CC-BY-SA among them, or where GitHub finds none.
+* Repositories with a second licence at the root, or whose README, or the file itself, hints at one.
+* Files in a folder with a licence of its own, or in one for the code of others, such as `vendor` or `third_party`.
+
+That a repository's owner had the right to all that is in it, this cannot tell.
+To take a file out, delete its folder and its entry in the manifest, and adapt the numbers in `RoundtripTest`.
