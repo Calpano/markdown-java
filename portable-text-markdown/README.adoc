@@ -1,7 +1,7 @@
 = portable-text-markdown
 
 Turns Markdown into Portable Text: CommonMark with GitHub's tables, task lists, strike-through and bare URLs.
-The parser is part of the module, so it needs portable-text-java only, and https://github.com/google/j2cl[J2CL] compiles it to JavaScript.
+The parser is part of the module, so it needs https://github.com/Calpano/portable-text-java[portable-text-java] only, and https://github.com/google/j2cl[J2CL] compiles it to JavaScript.
 
 [source,java]
 ----
@@ -53,7 +53,8 @@ A bare e-mail address is a link too; only ASCII is part of it, as on GitHub.
 |a hard one `\n` in the text, a soft one a space
 
 |HTML
-|as `Html` says: an object `html`, text, or nothing
+|as `Html` says: an object `html`, text, or nothing.
+`HtmlObjects` of https://github.com/Calpano/portable-text-java/blob/main/portable-text-html/README.adoc[portable-text-html] makes marks and blocks of the objects
 |===
 
 .How it works
@@ -84,7 +85,7 @@ It begins a block of HTML here, and is in a paragraph with commonmark-java.
 [[roundtrip]]
 === To HTML and Compared
 
-`RoundtripTest` turns Markdown into Portable Text, that into HTML, and compares the result with the HTML it should be.
+`RoundtripTest` turns Markdown into Portable Text, that into HTML with https://github.com/Calpano/portable-text-java/blob/main/portable-text-html/README.adoc[portable-text-html], and compares the result with the HTML it should be.
 
 .The Markdown
 * 198 files from GitHub, each with its source and licence: xref:src/test/resources/corpus/README.adoc[the corpus].
@@ -108,5 +109,5 @@ The report is in `target/roundtrip/`; the test pins how many files are the same,
 [[licence]]
 == Licence
 
-MIT, as all modules.
+link:../LICENSE[MIT].
 The parser follows https://github.com/commonmark/commonmark-java[commonmark-java] (link:src/main/resources/META-INF/LICENSE-commonmark-java[BSD-2-Clause]), and the search for bare links https://github.com/robinst/autolink-java[autolink-java] (link:src/main/resources/META-INF/LICENSE-autolink-java[MIT]).

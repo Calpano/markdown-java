@@ -4,10 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.calpano.portabletext</groupId>
-    <artifactId>portable-text-parent</artifactId>
+    <groupId>com.calpano.markdown</groupId>
+    <artifactId>markdown-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
   </parent>
+  <!-- The name it had as a module of portable-text-java, so that who uses it need not change. -->
+  <groupId>com.calpano.portabletext</groupId>
   <artifactId>portable-text-markdown</artifactId>
   <name>portable-text-markdown</name>
   <description>A J2CL-able reader of Markdown, which makes Portable Text of it.</description>
@@ -18,7 +20,14 @@
     <dependency>
       <groupId>com.calpano.portabletext</groupId>
       <artifactId>portable-text-java</artifactId>
-      <version>${project.version}</version>
+      <version>${portable-text.version}</version>
+    </dependency>
+    <!-- Writes HTML of the result, to compare it. -->
+    <dependency>
+      <groupId>com.calpano.portabletext</groupId>
+      <artifactId>portable-text-html</artifactId>
+      <version>${portable-text.version}</version>
+      <scope>test</scope>
     </dependency>
     <!-- What the parser is compared with. -->
     <dependency>

@@ -5,6 +5,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 import com.calpano.portabletext.Json;
 import com.calpano.portabletext.Keys;
+import com.calpano.portabletext.html.PortableTextToHtml;
 import com.calpano.portabletext.markdown.HtmlForm.Rule;
 import com.calpano.portabletext.markdown.MarkdownToPortableText.Html;
 import java.net.URL;
@@ -32,6 +33,12 @@ import org.junit.jupiter.api.Test;
  * When one gets better, change the number.
  */
 class RoundtripTest {
+
+    /** All as it is in the Markdown, and nothing left out unnoticed. */
+    private static final PortableTextToHtml.Options HTML = PortableTextToHtml.Options.defaults()
+            .withHtml(PortableTextToHtml.Html.RAW).withAnyAddress(true).withOnLoss(loss -> {
+                throw new AssertionError(loss);
+            });
 
     private record Case(String name, String markdown, String html) {}
 
@@ -86,7 +93,7 @@ class RoundtripTest {
         int exact = 0;
         int tolerated = 0;
         for (Case c : cases) {
-            String ours = PortableTextToHtml.render(MarkdownToPortableText.convert(c.markdown(), Keys.counting(), Html.OBJECT));
+            String ours = PortableTextToHtml.convert(MarkdownToPortableText.convert(c.markdown(), Keys.counting(), Html.OBJECT), HTML);
             if (HtmlForm.of(ours, Set.of()).equals(HtmlForm.of(c.html(), Set.of()))) {
                 exact++;
                 continue;

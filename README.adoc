@@ -1,0 +1,55 @@
+= markdown-java
+
+Markdown in Java, for the JVM and, through https://github.com/google/j2cl[J2CL], for JavaScript.
+
+.Modules
+xref:portable-text-markdown/README.adoc[portable-text-markdown]:: Turns Markdown into https://github.com/Calpano/portable-text-java[Portable Text]: CommonMark with GitHub's tables, task lists, strike-through and bare URLs.
+
+For AsciiDoc there is https://github.com/Calpano/adoc-java[adoc-java], which gives the same things the same names in Portable Text.
+
+== Use
+
+[source,java]
+----
+import com.calpano.portabletext.markdown.MarkdownToPortableText;
+
+List<Node> nodes = MarkdownToPortableText.convert("# Title\n\nSome **bold** text.");
+----
+
+[source,xml]
+----
+<dependency>
+  <groupId>com.calpano.portabletext</groupId>
+  <artifactId>portable-text-markdown</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+</dependency>
+----
+
+There is no release yet.
+
+== Build
+
+It needs JDK 21 or later, and https://github.com/Calpano/portable-text-java[portable-text-java] installed from a checkout:
+
+[source,console]
+----
+$ (cd ../portable-text-java && mvn install)
+$ mvn install
+----
+
+.Good to know
+* The code has to work with J2CL, which lacks some newer JDK methods such as `Stream.toList()`.
+`J2clSubsetTest` fails if you use one.
+* The jar contains its sources, because that is where J2CL looks for them.
+
+.Tools
+`tools/gen-markdown-tables.py`:: Makes `Tables.java`.
+`tools/markdown-corpus/collect.py`:: Collects Markdown files from GitHub for the tests, with their licences.
+
+== Licence
+
+link:LICENSE[MIT].
+
+* The parser follows commonmark-java and autolink-java, under the link:portable-text-markdown/src/main/resources/META-INF/LICENSE-commonmark-java[BSD-2-Clause] and link:portable-text-markdown/src/main/resources/META-INF/LICENSE-autolink-java[MIT licence].
+* The Markdown files in the tests belong to their authors, each under its own licence; see xref:portable-text-markdown/src/test/resources/corpus/README.adoc[their README].
+They are not in the jar.
